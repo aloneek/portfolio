@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Альберт Осипов. Задачи агентств на подряд</title>
+<style>
+:root { --ink: #1d2826; --soft: #55645f; --accent: #12604f; --line: #c2cec9; --tint: #f1f6f4; }
+* { box-sizing: border-box; margin: 0; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+body { background: #fff; color: var(--ink); font: 18px/1.55 "PT Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.page { max-width: 1040px; margin: auto; padding: 44px 32px 64px; }
+a { color: var(--accent); font-weight: 700; text-underline-offset: .17em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.name { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; color: var(--accent); font-weight: 700; padding-bottom: 12px; border-bottom: 2px solid; }
+.name a { white-space: nowrap; }
+h1 { font: 700 clamp(38px, 6.2vw, 66px)/1.06 "PT Serif", Georgia, serif; letter-spacing: -.03em; max-width: 13em; margin: 30px 0 20px; text-wrap: balance; }
+.lead { font-size: 21px; line-height: 1.5; max-width: 38em; }
+.lead + .lead { margin-top: 10px; }
+.case { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 4px 40px; border-top: 1px solid var(--line); padding: 30px 0 34px; }
+.case:first-of-type { margin-top: 48px; }
+.kind { color: var(--soft); font-size: 16px; line-height: 1.45; padding-top: 7px; }
+.kind b { display: block; color: var(--ink); }
+h2 { font: 700 29px/1.2 "PT Serif", Georgia, serif; letter-spacing: -.015em; margin-bottom: 8px; text-wrap: balance; }
+.case p { max-width: 39em; }
+.check { margin-top: 16px; padding-left: 14px; border-left: 3px solid var(--accent); }
+.preview + p { margin-top: 18px; }
+.shots { display: flex; gap: 16px; margin: 20px 0 4px; overflow-x: auto; scroll-snap-type: x proximity; }
+.shots img { flex: 1 0 210px; width: 210px; max-width: 250px; height: auto; border: 1px solid var(--line); border-radius: 12px; scroll-snap-align: start; }
+.preview { display: block; margin: 20px 0 4px; }
+.preview img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.edit { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 18px 0 4px; }
+.edit div { background: #fff; padding: 14px 18px 16px; }
+.edit div:last-child { background: var(--tint); }
+.edit b { display: block; font-size: 15px; color: var(--soft); }
+.scroll { overflow-x: auto; margin: 18px 0 4px; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 16px; line-height: 1.4; }
+th, td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--soft); font-size: 15px; }
+td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+pre { font: 14.5px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--tint); border-radius: 8px; padding: 16px 18px; margin: 18px 0 4px; overflow-x: auto; }
+.how { background: var(--tint); border-radius: 12px; padding: 30px 34px 32px; margin-top: 14px; }
+.how ol { padding-left: 1.25em; max-width: 41em; }
+.how li { margin-top: 9px; padding-left: 4px; }
+.how li::marker { color: var(--accent); font-weight: 700; }
+.how p { margin-top: 20px; max-width: 41em; }
+@media (max-width: 720px) {
+  body { font-size: 17px; }
+  .page { padding: 24px 18px 40px; }
+  .lead { font-size: 19px; }
+  .case { grid-template-columns: minmax(0, 1fr); padding: 24px 0 28px; }
+  .case:first-of-type { margin-top: 34px; }
+  .kind { padding: 0 0 6px; }
+  .kind b { display: inline; }
+  .kind b::after { content: ". "; }
+  h2 { font-size: 25px; }
+  .edit { grid-template-columns: 1fr; }
+  table { min-width: 0; }
+  tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  tr:first-child { display: none; }
+  td { display: block; border: 0; padding: 0; }
+  td:first-child { color: var(--accent); font-weight: 700; }
+  td:last-child { color: var(--soft); }
+  .how { padding: 22px 20px 24px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <p class="name"><span>Альберт Осипов</span> <a href="https://t.me/parlament_aqua_blue">Telegram: @parlament_aqua_blue</a></p>
+  <h1>Беру задачи агентств на подряд</h1>
+  <p class="lead">Проверка сайтов перед сдачей, тексты и посадочные, таблицы, Telegram-боты и небольшие скрипты. Студент ИТМО, самозанятый, Санкт-Петербург, работаю удалённо.</p>
+  <p class="lead">Черновую работу делают ИИ-агенты, проверяю и отвечаю за результат я. Поэтому у каждой работы ниже написано, как её проверить.</p>
+</header>
+
+<section class="case">
+  <p class="kind"><b>Свой проект</b> Python, браузер, местная модель</p>
+  <div>
+    <h2>Сверка: приёмка сайта перед сдачей</h2>
+    <p>Программа обходит сайт и находит то, что расходится. На экране один телефон, а набирается другой. В поиске цена от 2 500 ₽, на странице от 3 200. В политике данных назван чужой сайт. Обе стороны стоят в отчёте рядом, а задачи лежат в таблице для исполнителя.</p>
+    <a class="preview" href="https://aloneek.github.io/sverka/primer/"><img src="img/sverka.png" width="1616" height="1040" alt="Находка в отчёте: на экране номер оканчивается на 18, а набирается на 81"></a>
+    <p>24 декабря прогнал её на сайтах 356 студий и агентств. На 38 нашлась ошибка, из-за которой клиент не дозвонится, не допишется или увидит в поиске другую цену.</p>
+    <p class="check">Как проверить: <a href="https://aloneek.github.io/sverka/primer/">отчёт по выдуманному сайту</a>, <a href="https://github.com/aloneek/sverka">код на GitHub</a> и 115 тестов. Или пришлите адрес своего сайта: прогоню и покажу отчёт.</p>
+  </div>
+</section>
+
+<section class="case">
+  <p class="kind"><b>Тестовое для агентства</b> Вордстат, текст, картинка, вёрстка</p>
+  <div>
+    <h2>Посадочная под поисковые запросы</h2>
+    <p>Собрал в Вордстате 10 запросов по Москве и области, нашёл самого заметного конкурента, написал текст, сделал картинку и сверстал страницу.</p>
+    <a class="preview" href="posadochnaya.html"><img src="img/posadochnaya.jpg" width="1200" height="640" alt="Первый экран посадочной: склон, укреплённый георешёткой, заголовок и кнопка"></a>
+    <p class="check">Как проверить: <a href="posadochnaya.html">страница целиком</a>. Порядок монтажа взят из дорожной методички ОДМ 218.3.032-2013, она названа в тексте.</p>
+  </div>
+</section>
+
+<section class="case">
+  <p class="kind"><b>Живой сайт</b> веду с ноября 2026</p>
+  <div>
+    <h2>Тексты для мастера-электрика из Уфы</h2>
+    <p>Собираю запросы по городу, переписываю страницы услуг и статьи. Каждую норму сверяю с документом, потому что ошибка в электрике стоит дорого. Пример одной правки:</p>
+    <div class="edit">
+      <div><b>Было в черновике</b>Современные нормы (ПУЭ) требуют медные жилы.</div>
+      <div><b>Стало на сайте</b>Правила (ПУЭ) не требуют менять исправную проводку только из-за того, что жилы алюминиевые.</div>
+    </div>
+    <p class="check">Как проверить: <a href="https://electriki-ufa.ru/uslugi/zamena-alyuminievoy-provodki/">страница на сайте</a> и <a href="https://pravo.ppt.ru/prikaz/minenergo/n-1196-190932">приказ Минэнерго № 1196</a>: в 2017 году он признал этот абзац ПУЭ не подлежащим применению.</p>
+  </div>
+</section>
+
+<section class="case">
+  <p class="kind"><b>Свой проект</b> Excel</p>
+  <div>
+    <h2>Условия конкурса одной таблицей</h2>
+    <p>Разобрал положение о гранте «Студенческий стартап» на 25 требований. У каждого есть пункт документа и отметка о готовности, а подводные камни записаны рядом. Четыре строки из таблицы:</p>
+    <div class="scroll" tabindex="0" role="group" aria-label="Фрагмент таблицы требований">
+      <table>
+        <tr><th>Пункт</th><th>Что требуется</th><th>На что обратить внимание</th></tr>
+        <tr><td>2.3</td><td>Одна заявка от одного заявителя</td><td>Ошибочную первую заявку второй не заменить: рассмотрят первую</td></tr>
+        <tr><td>2.5.1 б</td><td>Справка о статусе обучающегося на бланке вуза</td><td>Справка, взятая заранее, не подойдёт</td></tr>
+        <tr><td>2.6 б</td><td>Вложения на русском языке, читаемые, в PDF</td><td>Заявку с файлом другого формата не рассматривают</td></tr>
+        <tr><td>3.7 д</td><td>Работы сторонних исполнителей: не больше 250&nbsp;000&nbsp;₽</td><td>Саму разработку продукта подрядчику отдавать нельзя даже в пределах лимита</td></tr>
+      </table>
+    </div>
+    <p class="check">Как проверить: номера пунктов совпадают с положением о конкурсе. Таблицу целиком пришлю по запросу.</p>
+  </div>
+</section>
+
+<section class="case">
+  <p class="kind"><b>Демонстрация</b> Python, API Wildberries</p>
+  <div>
+    <h2>Сводка по остаткам Wildberries</h2>
+    <p>Скрипт собирает остатки и продажи, считает, на сколько дней хватит товара, и присылает сводку в Telegram. Работает на образцах ответов из документации, к живому кабинету не подключал. Фрагмент сводки:</p>
+<pre>Остатки Wildberries · синтетические данные
+На 05.12.2026 · продажи с 21.11.2026 по 04.12.2026 (МСК)
+Артикулов 20 · в норме 13 · заказов за окно 5
+
+Жёлтые (2)
+WB-DEMO-04 · остаток 2 шт. · дней 4,7 · топ-склад Minsk (1 шт.)
+WB-DEMO-03 · остаток 1 шт. · дней 7,0 · топ-склад Warehouse WB SGT Rus (1 шт.)</pre>
+    <p class="check">Как проверить: <a href="https://github.com/aloneek/wb-ostatki-demo">код на GitHub</a>, 54 теста, демо запускается без сети и без ключей.</p>
+  </div>
+</section>
+
+<section class="case">
+  <p class="kind"><b>Свой проект</b> Python, aiogram 3, SQLite</p>
+  <div>
+    <h2>Telegram-бот с записью по времени</h2>
+    <p>Обычной парикмахерской хватит готового сервиса вроде YCLIENTS. На этом примере видно, как я делаю ботов под свои правила: клиент записывается сам, администратор ведёт расписание с телефона, бот учитывает длительность услуг, переносит записи и напоминает о них, а согласие спрашивает до телефона.</p>
+    <div class="shots" tabindex="0" role="group" aria-label="Снимки бота">
+      <img src="img/bot-1-vremya.png" width="780" height="1400" alt="Клиент выбирает время стрижки: занятые часы не показаны">
+      <img src="img/bot-2-zapis.png" width="780" height="1400" alt="Бот подтверждает запись: день, услуга, мастер, адрес">
+      <img src="img/bot-3-raspisanie.png" width="780" height="1400" alt="Расписание дня у администратора по двум мастерам">
+    </div>
+    <p class="check">Как проверить: <a href="https://github.com/aloneek/barbershop-bot">код на GitHub</a> и 67 тестов. В одном из них двое одновременно жмут на одно время, и достаётся оно одному.</p>
+  </div>
+</section>
+
+<section class="how">
+  <h2>Как работаю</h2>
+  <ol>
+    <li>Читаю задание и сразу пишу, что в нём непонятно.</li>
+    <li>Называю цену и срок до начала работы.</li>
+    <li>Первую задачу беру небольшую, до трёх часов. Оплата после приёмки.</li>
+    <li>Сдаю результат вместе с проверкой: источники, тесты или список того, что сверил.</li>
+    <li>Правки по исходному заданию входят в цену.</li>
+  </ol>
+  <p>Договор, акт, чек самозанятого после оплаты. Написать мне: <a href="https://t.me/parlament_aqua_blue">@parlament_aqua_blue</a>.</p>
+</section>
+
+</div>
+</body>
+</html>
