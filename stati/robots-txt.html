@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Disallow: /? и Disallow: /#. Одна строка безобидна, вторая закрывает весь сайт</title>
+<style>body{margin:0;background:#fff;color:#1c2321;font:18px/1.6 'PT Sans',-apple-system,'Segoe UI',Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 72px}
+h1{font:700 36px/1.2 'PT Serif',Georgia,serif;margin:0 0 24px;overflow-wrap:break-word}h2{font:700 24px/1.3 'PT Serif',Georgia,serif;margin:40px 0 10px}
+p{margin:0 0 14px}ol,ul{padding-left:24px;margin:0 0 14px}li{margin:6px 0;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:6px 0 20px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid #cdd6d2;vertical-align:top}
+pre{background:#eff3f1;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:15px;line-height:1.5}a{color:#0b5d48}
+@media(max-width:600px){body{font-size:17px}h1{font-size:28px}h2{font-size:21px}main{padding-top:28px}}</style>
+</head>
+<body><main>
+<h1>Disallow: /? и Disallow: /#. Одна строка безобидна, вторая закрывает весь сайт</h1>
+<p>Эти две строки отличаются одним знаком. Первую часто ставят, чтобы убрать из обхода главную с параметрами. Вторая выглядит такой же мелкой настройкой, но для Яндекса означает полный запрет. Разберём, почему так, и заодно покажем, как на первой строке ошибаются программы для проверки сайтов.</p>
+<h2>Что делает Disallow: /?</h2>
+<p>Правило сравнивается с адресом с самого начала, со знака «/». Так требует стандарт RFC 9309, и так же описывает свою работу Яндекс: к концу каждого правила он мысленно добавляет звёздочку. Значит, строка закрывает адреса, которые начинаются с «/?».</p>
+<table>
+<tr><th>Адрес</th><th>Закрыт правилом Disallow: /?</th></tr>
+<tr><td>/</td><td>нет</td></tr>
+<tr><td>/?utm_source=mail</td><td>да</td></tr>
+<tr><td>/uslugi/</td><td>нет</td></tr>
+<tr><td>/uslugi/?sort=price</td><td>нет</td></tr>
+</table>
+<p>Последняя строка таблицы удивляет чаще всего. Параметры внутри разделов это правило не трогает. Чтобы закрыть любые адреса с параметрами, пишут Disallow: /*?.</p>
+<h2>Почему Disallow: /# опасна</h2>
+<p>Знак «#» в robots.txt начинает комментарий. Всё, что стоит после него, робот отбрасывает, и от строки остаётся Disallow: /. Справка Яндекса приводит именно этот пример и называет его полным запретом на индексирование.</p>
+<p>Закрывать адреса с якорем не нужно вообще. Робот и так обходит страницу без него.</p>
+<h2>Где ошибаются программы</h2>
+<p>24 декабря 2026 года мы обходили сайты 383 агентств и сначала читали robots.txt стандартным модулем языка Python. С ним 20 сайтов оказались закрыты для обхода целиком. Разбор по стандарту показал другое: 13 из них открыты. У 12 причиной была строка Disallow: /?.</p>
+<p>Модуль отбрасывает пустой вопросительный знак и превращает правило в Disallow: /. Проверить это можно за минуту, результат получен на версии 3.13.7:</p>
+<pre>
+from urllib.robotparser import RobotFileParser
+r = RobotFileParser()
+r.parse([&#x27;User-agent: *&#x27;, &#x27;Disallow: /?&#x27;])
+print(r.can_fetch(&#x27;*&#x27;, &#x27;https://example.ru/uslugi/&#x27;))  # False
+</pre>
+<p>Звёздочку внутри адреса он тоже не понимает, поэтому правило /*? для него не закрывает ничего. Если сканер или самописный скрипт вдруг говорит, что сайт клиента закрыт, сначала прочитайте файл сами. Поисковые роботы работают по стандарту и такой ошибки не делают.</p>
+<h2>Чем закрывать параметры</h2>
+<p>Для Яндекса есть способ лучше запрета. Его справка советует для страниц с GET-параметрами директиву Clean-param, а не Disallow. При запрете робот может не заметить, что адрес с меткой дублирует основной, и часть показателей такой страницы не передастся.</p>
+<pre>
+User-agent: Yandex
+Clean-param: utm_source&amp;utm_medium&amp;utm_campaign
+</pre>
+<p>Google эту директиву не поддерживает. Для него дубли сводят тегом canonical.</p>
+<p>И помните об ограничении: robots.txt запрещает обход, а не показ. Страница, закрытая в нём, может остаться в поиске. Чтобы убрать её оттуда, нужен noindex, а обход при этом должен быть открыт, иначе робот не увидит указание.</p>
+<h2>Проверка за пять минут</h2>
+<ol>
+<li>Откройте site.ru/robots.txt и найдите строки, где сразу после «/» стоит «#» или нет ничего.</li>
+<li>Проверьте главную, раздел и адрес с меткой в Вебмастере.</li>
+<li>Убедитесь, что сервер отвечает на файл кодом 200. Иначе Яндекс посчитает открытым весь сайт.</li>
+<li>Замените запреты меток на Clean-param.</li>
+</ol>
+<h2>Источники</h2>
+<ul>
+<li>RFC 9309, раздел 2.2.2: <a href="https://rfc-editor.org/rfc/rfc9309">rfc-editor.org/rfc/rfc9309</a></li>
+<li>Яндекс Вебмастер, «Директивы Disallow и Allow»: <a href="https://yandex.ru/support/webmaster/ru/robot-workings/allow-disallow">yandex.ru/support/webmaster/ru/robot-workings/allow-disallow</a></li>
+<li>Яндекс Вебмастер, «Использование файла robots.txt»: <a href="https://yandex.ru/support/webmaster/ru/controlling-robot/robots-txt">yandex.ru/support/webmaster/ru/controlling-robot/robots-txt</a></li>
+<li>Google, «Как Google интерпретирует спецификацию robots.txt»: <a href="https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt">developers.google.com/search/docs/crawling-indexing/robots/robots_txt</a></li>
+</ul>
+</main></body>
+</html>
